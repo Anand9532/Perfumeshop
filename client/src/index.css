@@ -1,1 +1,45 @@
+
 @import "tailwindcss";
+
+/* Perfume Shop - Global Design System */
+
+:root {
+  --color-ivory: #FAF8F4;
+  --color-beige: #EDE5D8;
+  --color-champagne: #C5A879;
+  --color-charcoal: #29251F;
+  --color-muted: #77716A;
+  --color-white: #FFFFFF;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
+
+::selection {
+  background-color: var(--color-beige);
+  color: var(--color-charcoal);
+}

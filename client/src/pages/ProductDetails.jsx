@@ -1,3 +1,4 @@
+import { useCart } from "../context/CartContext";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { fetchProductById } from "../api/products";
@@ -11,6 +12,9 @@ function ProductDetails() {
   const [product, setProduct] = useState(null);
   const [reviews, setReviews] = useState([]);
   const [selectedImage, setSelectedImage] = useState("");
+  const { addToCart } = useCart();
+  const [selectedSize, setSelectedSize] = useState("");
+  const [cartMessage, setCartMessage] = useState("");
 
   useEffect(() => {
     fetchProductById(id)
@@ -35,6 +39,18 @@ function ProductDetails() {
   const handleAddReview = (review) => {
     setReviews([review, ...reviews]);
   };
+  
+const handleAddToCart = () => {
+  const size = selectedSize || product.sizes?.[0];
+
+  if (!size) {
+    setCartMessage("Please select a size.");
+    return;
+  }
+
+  addToCart(product, size);
+  setCartMessage("Product added to cart successfully!");
+};
 
   if (!product) {
     return (
@@ -76,18 +92,36 @@ function ProductDetails() {
         <p className="text-pink-600 text-xl font-semibold mt-4">₹{product.price}</p>
 
         <div className="mt-4">
-          <label className="block text-sm font-medium text-gray-700">Select Size:</label>
-          <select className="mt-1 block w-full p-2 border border-gray-300 rounded-md">
-            {product.sizes.map((size) => (
-              <option key={size}>{size}</option>
-            ))}
-          </select>
-        </div>
+  <label className="block text-sm font-medium text-gray-700">
+    Select Size:
+  </label>
 
-        <button className="mt-6 px-6 py-2 bg-pink-600 text-white rounded-full hover:bg-pink-700 transition">
-          Add to Cart
-        </button>
-        <ShareButton product={product} />
+  <select
+    value={selectedSize || product.sizes?.[0] || ""}
+    onChange={(e) => setSelectedSize(e.target.value)}
+    className="mt-1 block w-full p-2 border border-gray-300 rounded-md"
+  >
+    {product.sizes?.map((size) => (
+      <option key={size} value={size}>
+        {size}
+      </option>
+    ))}
+  </select>
+</div>
+       <button
+  onClick={handleAddToCart}
+  className="mt-6 px-6 py-2 bg-pink-600 text-white rounded-full hover:bg-pink-700 transition"
+>
+  Add to Cart
+</button>
+
+{cartMessage && (
+  <p className="mt-3 text-green-600 font-medium">
+    {cartMessage}
+  </p>
+)}
+
+<ShareButton product={product} />
       </div>
 
       {/* BELOW: REVIEWS */}
